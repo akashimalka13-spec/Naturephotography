@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elara Woods - Nature Photography</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0d0d0d;
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.5), transparent);
+        }
+        
+        .logo {
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: white;
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('bg2.jpg') center/cover;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.2), #0d0d0d);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .hero-subtitle {
+            color: #d9ff02;
+            letter-spacing: 0.4em;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            font-weight: 300;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 200;
+            line-height: 0.9;
+            margin-bottom: 0.5rem;
+        }
+        
+        .hero-title.italic {
+            font-style: italic;
+        }
+        
+        .hero-description {
+            margin-top: 2rem;
+            color: rgba(255, 255, 255, 0.996);
+            font-size: 1rem;
+            font-weight: 300;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .scroll-indicator:hover {
+            color: white;
+        }
+        
+        .scroll-text {
+            font-size: 0.625rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+        }
+        
+        .arrow-down {
+            width: 1rem;
+            height: 1rem;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+        }
+        
+        section {
+            padding: 8rem 0;
+        }
+        
+        /* Section Headers */
+        .section-label {
+            color: #d4a574;
+            letter-spacing: 0.4em;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 200;
+            margin-bottom: 2rem;
+        }
+        
+        /* Gallery */
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-bottom: 4rem;
+        }
+        
+        .gallery-description {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.875rem;
+            font-weight: 300;
+            max-width: 400px;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            cursor: pointer;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            transform: translateY(1rem);
+            opacity: 0;
+            transition: all 0.5s;
+        }
+        
+        .gallery-item:hover .gallery-info {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .gallery-category {
+            color: #d4a574;
+            font-size: 0.625rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        
+        .gallery-title {
+            font-size: 1.5rem;
+            font-weight: 300;
+        }
+        
+        /* About Section */
+        #about {
+            background: #111111;
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+        
+        .about-image-wrapper {
+            position: relative;
+        }
+        
+        .about-image {
+            width: 100%;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+        }
+        
+        .about-frame-tl {
+            position: absolute;
+            top: -1rem;
+            left: -1rem;
+            width: 6rem;
+            height: 6rem;
+            border-top: 1px solid rgba(212, 165, 116, 0.3);
+            border-left: 1px solid rgba(212, 165, 116, 0.3);
+        }
+        
+        .about-frame-br {
+            position: absolute;
+            bottom: -1rem;
+            right: -1rem;
+            width: 6rem;
+            height: 6rem;
+            border-bottom: 1px solid rgba(212, 165, 116, 0.3);
+            border-right: 1px solid rgba(212, 165, 116, 0.3);
+        }
+        
+        .about-quote {
+            position: absolute;
+            bottom: -2rem;
+            right: 2rem;
+            background: #1a1a1a;
+            padding: 2rem;
+            max-width: 300px;
+        }
+        
+        .quote-text {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.875rem;
+            font-style: italic;
+            font-weight: 300;
+            margin-bottom: 0.75rem;
+        }
+        
+        .quote-author {
+            color: #d4a574;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+        }
+        
+        .about-text {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.875rem;
+            font-weight: 300;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.625rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+        }
+        
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+        }
+        
+        .newsletter {
+            padding: 8rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .newsletter-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            font-size: 0.875rem;
+        }
+        
+        .newsletter-input::placeholder {
+            color: rgba(255,255,255,0.3);
+        }
+        
+        .newsletter-button {
+            padding: 1rem 2rem;
+            background: #d4a574;
+            color: #0a0a0a;
+            border: none;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .newsletter-button:hover {
+            background: #c49464;
+        }
+        
+        .footer-bottom {
+            padding: 3rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-contact {
+            display: flex;
+            gap: 2rem;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.75rem;
+        }
+        
+        .footer-contact a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-contact a:hover {
+            color: #d4a574;
+        }
+        
+        .copyright {
+            color: rgba(255,255,255,0.3);
+            font-size: 0.625rem;
+            letter-spacing: 0.1em;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            section {
+                padding: 4rem 0;
+            }
+            
+            .gallery-header,
+            .about-grid,
+            .newsletter-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 2rem;
+                text-align: center;
+            }
+            
+            .footer-contact {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Nature Photography</div>
+        <ul class="nav-links">
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="hero-subtitle">Nature Photography</p>
+            <h1 class="hero-title">Capturing</h1>
+            <h1 class="hero-title italic">the World</h1>
+            <p class="hero-description">
+                A visual journey through untouched landscapes and the raw beauty of our natural world
+            </p>
+        </div>
+        <a href="#gallery" class="scroll-indicator">
+            <span class="scroll-text">Explore</span>
+            <svg class="arrow-down" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </a>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="container">
+            <div class="gallery-header">
+                <div>
+                    <p class="section-label">Gallery</p>
+                    <h2 class="section-title">Selected Works</h2>
+                </div>
+                <p class="gallery-description">
+                    Each photograph tells a story of patience, presence, and the pursuit of fleeting moments in nature.
+                </p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="g2.jpg" alt="Misty Valleys">
+                    <div class="gallery-overlay"></div>
+                    <div class="gallery-info">
+                        <p class="gallery-category">Landscapes</p>
+                        <h3 class="gallery-title">Mountain</h3>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="g1.jpg" alt="Arctic Fox">
+                    <div class="gallery-overlay"></div>
+                    <div class="gallery-info">
+                        <p class="gallery-category">Wildlife</p>
+                        <h3 class="gallery-title">Arctic Fox</h3>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="g3.jpg" alt="Golden Hour">
+                    <div class="gallery-overlay"></div>
+                    <div class="gallery-info">
+                        <p class="gallery-category">Forests</p>
+                        <h3 class="gallery-title">Green World</h3>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="g4.jpg" alt="Mountain Lake">
+                    <div class="gallery-overlay"></div>
+                    <div class="gallery-info">
+                        <p class="gallery-category">Waterscapes</p>
+                        <h3 class="gallery-title">Mountain Lake</h3>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="g5.jpg" alt="Autumn Birch">
+                    <div class="gallery-overlay"></div>
+                    <div class="gallery-info">
+                        <p class="gallery-category">Animals</p>
+                        <h3 class="gallery-title">Birds</h3>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="g6.jpg" alt="Desert Sands">
+                    <div class="gallery-overlay"></div>
+                    <div class="gallery-info">
+                        <p class="gallery-category">Landscapes</p>
+                        <h3 class="gallery-title">Desert Sands</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image-wrapper">
+                    <img src="bg5.jpg" 
+                         alt="Nature photographer" 
+                         class="about-image">
+                    <div class="about-frame-tl"></div>
+                    <div class="about-frame-br"></div>
+                    <div class="about-quote">
+                        <p class="quote-text">
+                            "In nature, nothing is perfect and everything is perfect."
+                        </p>
+                        <p class="quote-author">— Nature</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <p class="section-label">About Us</p>
+                    <h2 class="section-title">
+                        Storytelling Through<br>
+                        <em>Nature's Lens</em>
+                    </h2>
+                    
+                    <p class="about-text">
+                        For over five years, We've dedicated our life to capturing the raw, 
+                        unfiltered beauty of our natural world. From the misty valleys of Patagonia 
+                        to the frozen tundras of Iceland, our camera has been our constant companion.
+                    </p>
+                    
+                    <p class="about-text">
+                        Our works are driven by a deep respect for the environment and a desire to 
+                        inspire others to protect these precious landscapes. Each photograph is 
+                        more than an image—it's an invitation to pause, observe, and reconnect 
+                        with the wilderness that surrounds us.
+                    </p>
+                    
+                    <div class="stats">
+                        <div>
+                            <div class="stat-value">5+</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                        <div>
+                            <div class="stat-value">10+</div>
+                            <div class="stat-label">Countries Visited</div>
+                        </div>
+                        <div>
+                            <div class="stat-value">200+</div>
+                            <div class="stat-label">Published Works</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="newsletter">
+            <div class="container">
+                <div class="newsletter-grid">
+                    <div>
+                        <p class="section-label">Newsletter</p>
+                        <h2 class="section-title">Join the Journey</h2>
+                        <p class="gallery-description">
+                            Subscribe to receive exclusive behind-the-scenes content, photography tips, 
+                            and early access to new collections.
+                        </p>
+                    </div>
+                    
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" class="newsletter-input">
+                        <button type="submit" class="newsletter-button">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="footer-bottom">
+                <div class="logo">Nature Photography</div>
+                <div class="footer-contact">
+                    <a href="naturephotography@gmail.com">naturephotography@gmail.com</a>
+                    <a href="#">+94 771 234 567</a>
+                    <span>Ampara</span>
+                </div>
+                <div class="copyright">©Group11</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Newsletter form submission
+        document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for subscribing!');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
